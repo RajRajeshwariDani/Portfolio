@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RajRajeshwari Dani | Cybersecurity Portfolio</title>
+<meta name="description" content="Cybersecurity portfolio of RajRajeshwari Dani — showcasing VAPT, vulnerability management, network security, web application security, cybersecurity projects, research and technical skills.">
+<meta property="og:title" content="RajRajeshwari Dani | Cybersecurity Portfolio">
+<meta property="og:description" content="Cybersecurity portfolio of RajRajeshwari Dani — showcasing VAPT, vulnerability management, network security, and security research.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E14;
+    --surface:#0F1620;
+    --surface-2:#131b27;
+    --border:#1E2733;
+    --border-soft:#161f2b;
+    --accent:#5FE0C4;
+    --accent-dim:#3a9d8a;
+    --text:#E8EDF2;
+    --text-mute:#8A97A8;
+    --text-faint:#5c6675;
+    --radius:3px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.01em; color:var(--text);}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{padding:110px 0;}
+  @media (max-width:780px){ section{padding:72px 0;} }
+
+  /* background grid */
+  #bg-grid{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.35;}
+
+  /* nav */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background-color .3s ease;
+  }
+  header.scrolled{
+    background:rgba(10,14,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 28px; max-width:var(--maxw); margin:0 auto;}
+  .brand{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px;}
+  .brand .dot{color:var(--accent);}
+  .nav-links{display:flex; gap:30px; align-items:center;}
+  .nav-links a{font-size:13.5px; color:var(--text-mute); transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    border:1px solid var(--accent-dim); color:var(--accent); padding:8px 16px; border-radius:var(--radius);
+    font-size:13px; transition:background .2s, color .2s;
+  }
+  .nav-cta:hover{background:var(--accent); color:#04110d;}
+  .mobile-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .mobile-toggle span{width:22px; height:2px; background:var(--text);}
+  .mobile-menu{
+    display:none; position:fixed; top:60px; left:0; right:0; bottom:0; background:var(--bg); z-index:99;
+    flex-direction:column; padding:20px 28px; gap:22px; border-top:1px solid var(--border);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{font-size:17px; color:var(--text);}
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .mobile-toggle{display:flex;}
+  }
+
+  /* hero */
+  .hero{min-height:100vh; display:flex; align-items:center; padding-top:90px; position:relative; z-index:1;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center; width:100%;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} .hero{min-height:auto; padding-bottom:60px;} }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--accent);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow .blip{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
+  .hero h1{font-size:clamp(34px,5vw,58px); line-height:1.08; margin-bottom:22px;}
+  .hero h1 span{color:var(--accent);}
+  .hero p.lede{font-size:16.5px; color:var(--text-mute); max-width:520px; margin-bottom:34px;}
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:30px;}
+  .btn{
+    padding:12px 22px; border-radius:var(--radius); font-size:14px; font-weight:500; cursor:pointer;
+    transition:all .2s ease; display:inline-flex; align-items:center; gap:8px; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent); color:#04110d;}
+  .btn-primary:hover{background:#7bead2; transform:translateY(-1px);}
+  .btn-outline{border:1px solid var(--border); color:var(--text);}
+  .btn-outline:hover{border-color:var(--accent-dim); color:var(--accent);}
+  .social-row{display:flex; gap:20px; align-items:center;}
+  .social-row a{color:var(--text-mute); font-size:13px; display:flex; align-items:center; gap:7px; transition:color .2s;}
+  .social-row a:hover{color:var(--accent);}
+
+  /* terminal */
+  .terminal{
+    background:var(--surface); border:1px solid var(--border); border-radius:6px; overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+  }
+  .terminal-bar{display:flex; align-items:center; gap:7px; padding:11px 14px; border-bottom:1px solid var(--border); background:var(--surface-2);}
+  .terminal-bar span{width:9px; height:9px; border-radius:50%; background:#3a4553;}
+  .terminal-bar .t-label{margin-left:8px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-faint);}
+  .terminal-body{padding:22px 20px; font-family:'JetBrains Mono',monospace; font-size:13px; min-height:230px; color:#a8f0dc;}
+  .terminal-body .line{margin-bottom:9px; opacity:0; white-space:pre-wrap;}
+  .terminal-body .line.show{opacity:1;}
+  .terminal-body .prompt{color:var(--text-faint);}
+  .terminal-body .ok{color:var(--accent);}
+  .cursor{display:inline-block; width:7px; height:14px; background:var(--accent); vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* section headers */
+  .sec-head{margin-bottom:50px; max-width:600px;}
+  .sec-label{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); margin-bottom:10px;}
+  .sec-head h2{font-size:clamp(24px,3vw,34px);}
+  .sec-head p{color:var(--text-mute); margin-top:12px; font-size:15px;}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1.3fr 0.7fr; gap:60px;}
+  @media (max-width:820px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--text-mute); margin-bottom:16px; font-size:15.5px;}
+  .fact-list{border-top:1px solid var(--border);}
+  .fact{display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); font-size:14px;}
+  .fact .k{color:var(--text-faint);}
+  .fact .v{color:var(--text); text-align:right;}
+
+  /* card grids */
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border);}
+  .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border);}
+  @media (max-width:900px){ .grid-3{grid-template-columns:repeat(2,1fr);} .grid-4{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .grid-3{grid-template-columns:1fr;} .grid-4{grid-template-columns:1fr;} }
+  .spec-card{background:var(--bg); padding:28px 24px; transition:background .2s;}
+  .spec-card:hover{background:var(--surface);}
+  .spec-card .icon{width:34px; height:34px; margin-bottom:16px; color:var(--accent);}
+  .spec-card h3{font-size:16px; margin-bottom:8px;}
+  .spec-card p{font-size:13.5px; color:var(--text-mute);}
+
+  /* skills */
+  .skill-group{margin-bottom:30px;}
+  .skill-group h4{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent-dim); margin-bottom:14px; text-transform:uppercase; letter-spacing:.04em;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:9px;}
+  .tag{
+    border:1px solid var(--border); padding:7px 13px; border-radius:20px; font-size:13px; color:var(--text-mute);
+    transition:border-color .2s, color .2s; cursor:default;
+  }
+  .tag:hover{border-color:var(--accent-dim); color:var(--text);}
+  .tag.hands-on{border-color:var(--accent-dim); color:var(--accent);}
+  .tag.hands-on::after{content:" · hands-on"; font-size:10.5px; opacity:.75;}
+
+  /* projects */
+  .project-card{
+    border:1px solid var(--border); border-radius:6px; padding:32px; margin-bottom:22px; position:relative;
+    transition:transform .25s ease, border-color .25s ease; cursor:pointer; background:var(--surface);
+  }
+  .project-card.featured{border-color:var(--accent-dim); background:linear-gradient(160deg, rgba(95,224,196,0.06), transparent 60%), var(--surface);}
+  .project-card:hover{border-color:var(--accent-dim);}
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:14px;}
+  .project-card h3{font-size:20px;}
+  .project-tag{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent); border:1px solid var(--accent-dim); padding:4px 10px; border-radius:20px;}
+  .project-card p.desc{color:var(--text-mute); font-size:14.5px; margin-bottom:18px; max-width:640px;}
+  .tech-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+  .tech-pill{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-faint); border:1px solid var(--border-soft); padding:4px 9px; border-radius:3px;}
+  .proj-links{display:flex; gap:16px; font-size:13px;}
+  .proj-links a{color:var(--text-mute); border-bottom:1px solid var(--border); padding-bottom:2px; transition:color .2s, border-color .2s;}
+  .proj-links a:hover{color:var(--accent); border-color:var(--accent);}
+
+  /* modal */
+  .modal-overlay{position:fixed; inset:0; background:rgba(6,9,13,0.8); backdrop-filter:blur(4px); z-index:200; display:none; align-items:center; justify-content:center; padding:24px;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--surface); border:1px solid var(--border); border-radius:8px; max-width:640px; width:100%; max-height:85vh; overflow-y:auto; padding:36px;}
+  .modal h3{font-size:22px; margin-bottom:6px;}
+  .modal .modal-close{position:absolute; top:18px; right:18px; background:none; border:none; color:var(--text-mute); font-size:22px; cursor:pointer;}
+  .modal-section{margin-top:18px;}
+  .modal-section h5{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px;}
+  .modal-section p, .modal-section li{color:var(--text-mute); font-size:14px;}
+  .modal-section ul{padding-left:18px; margin-top:4px;}
+  .modal-section li{margin-bottom:4px;}
+
+  /* timeline */
+  .timeline{position:relative; padding-left:32px; border-left:1px solid var(--border);}
+  .tl-item{position:relative; padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:""; position:absolute; left:-37px; top:4px; width:11px; height:11px; border-radius:50%; background:var(--bg); border:2px solid var(--accent);}
+  .tl-date{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); margin-bottom:6px;}
+  .tl-item h3{font-size:17px; margin-bottom:2px;}
+  .tl-org{color:var(--text-mute); font-size:13.5px; margin-bottom:10px;}
+  .tl-item ul{padding-left:18px; color:var(--text-mute); font-size:14px;}
+  .tl-item li{margin-bottom:5px;}
+
+  /* certifications */
+  .cert-card{border:1px solid var(--border); border-radius:6px; padding:22px; transition:border-color .2s;}
+  .cert-card:hover{border-color:var(--accent-dim);}
+  .cert-card h4{font-size:14.5px; margin-bottom:6px;}
+  .cert-card span{font-size:12.5px; color:var(--text-mute);}
+
+  /* publications */
+  .pub-card{border-bottom:1px solid var(--border); padding:24px 0;}
+  .pub-card:first-child{padding-top:0;}
+  .pub-card h4{font-size:16px; margin-bottom:6px;}
+  .pub-meta{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent-dim);}
+
+  /* toolkit */
+  .toolkit-row{display:flex; flex-wrap:wrap; gap:12px;}
+  .tool-chip{
+    display:flex; align-items:center; gap:9px; border:1px solid var(--border); padding:10px 16px; border-radius:6px;
+    font-size:13.5px; transition:transform .2s, border-color .2s;
+  }
+  .tool-chip:hover{transform:translateY(-2px); border-color:var(--accent-dim);}
+  .tool-chip .dot{width:6px; height:6px; border-radius:50%; background:var(--accent);}
+
+  /* workflow */
+  .workflow{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--border);}
+  @media (max-width:900px){ .workflow{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .workflow{grid-template-columns:1fr;} }
+  .wf-step{background:var(--bg); padding:26px 20px;}
+  .wf-step .num{font-family:'JetBrains Mono',monospace; color:var(--accent-dim); font-size:12px; margin-bottom:12px;}
+  .wf-step h4{font-size:15px; margin-bottom:8px;}
+  .wf-step p{font-size:13px; color:var(--text-mute);}
+
+  /* journey */
+  .journey{display:flex; overflow-x:auto; gap:0; padding-bottom:10px;}
+  .j-node{min-width:190px; padding:0 22px 0 0; position:relative;}
+  .j-node .yr{font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:13px; margin-bottom:8px;}
+  .j-node h4{font-size:14.5px; margin-bottom:4px;}
+  .j-node .bar{position:absolute; top:26px; left:0; right:0; height:1px; background:var(--border);}
+  .j-node .bar::before{content:""; position:absolute; left:0; top:-3px; width:7px; height:7px; border-radius:50%; background:var(--accent);}
+
+  /* resume cta */
+  .resume-box{border:1px solid var(--border); border-radius:8px; padding:60px; text-align:center; background:radial-gradient(ellipse at top, rgba(95,224,196,0.06), transparent 60%);}
+  .resume-box h2{font-size:clamp(22px,3vw,30px); margin-bottom:14px;}
+  .resume-box p{color:var(--text-mute); margin-bottom:28px; max-width:480px; margin-left:auto; margin-right:auto;}
+
+  /* contact */
+  .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px;}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-info .row{display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--border); font-size:14.5px;}
+  .contact-info .row .k{color:var(--text-faint); min-width:90px; font-family:'JetBrains Mono',monospace; font-size:12px;}
+  form.contact-form{display:flex; flex-direction:column; gap:16px;}
+  .form-row{display:flex; gap:16px;}
+  @media (max-width:560px){ .form-row{flex-direction:column;} }
+  input, textarea{
+    background:var(--surface); border:1px solid var(--border); color:var(--text); padding:13px 14px; border-radius:5px;
+    font-family:'Inter',sans-serif; font-size:14px; width:100%; transition:border-color .2s;
+  }
+  input:focus, textarea:focus{outline:none; border-color:var(--accent-dim);}
+  textarea{resize:vertical; min-height:120px;}
+  label{font-size:12.5px; color:var(--text-faint); margin-bottom:6px; display:block;}
+
+  /* footer */
+  footer{border-top:1px solid var(--border); padding:40px 0;}
+  .footer-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .footer-links{display:flex; gap:22px; flex-wrap:wrap;}
+  .footer-links a{font-size:13px; color:var(--text-mute); transition:color .2s;}
+  .footer-links a:hover{color:var(--accent);}
+  .footer-bottom{color:var(--text-faint); font-size:12.5px; margin-top:24px; text-align:center;}
+
+  ::selection{background:var(--accent); color:#04110d;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<canvas id="bg-grid"></canvas>
+
+<header id="site-header">
+  <nav>
+    <a href="#home" class="brand">RajRajeshwari<span class="dot">.</span>Dani</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+      <a href="#resume" class="nav-cta">Download Resume</a>
+    </div>
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#research">Research</a>
+    <a href="#contact">Contact</a>
+    <a href="#resume" class="nav-cta" style="width:fit-content;">Download Resume</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="blip"></span>AVAILABLE FOR CYBERSECURITY INTERNSHIPS &amp; ENTRY-LEVEL ROLES</div>
+      <h1>Hi, I'm RajRajeshwari Dani.<br>Cybersecurity enthusiast<br>building <span>secure digital systems.</span></h1>
+      <p class="lede">Final-year Computer Science and Engineering student specializing in cybersecurity, with hands-on experience in vulnerability assessment, penetration testing, network security, web application security, and vulnerability management.</p>
+      <div class="btn-row">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#resume" class="btn btn-outline">Download Resume</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+      <div class="social-row">
+        <a href="#" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="mailto:rajeshwaridani97@gmail.com">rajeshwaridani97@gmail.com</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar"><span></span><span></span><span></span><span class="t-label">security_terminal — zsh</span></div>
+      <div class="terminal-body" id="term-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid reveal">
+    <div>
+      <div class="sec-label">// about</div>
+      <h2 style="margin-bottom:22px;">Studying systems by learning how they break.</h2>
+      <p>I'm a final-year B.E. Computer Science and Engineering student specializing in IoT and Cybersecurity including Blockchain Technology at Guru Nanak Dev Engineering College, Bidar, affiliated with Visvesvaraya Technological University.</p>
+      <p>My focus areas span vulnerability assessment and penetration testing, network security, web application security, vulnerability management, ethical hacking, security analysis, and blockchain security — built through coursework, independent projects, and a cybersecurity internship.</p>
+    </div>
+    <div class="fact-list">
+      <div class="fact"><span class="k">College</span><span class="v">Guru Nanak Dev Engineering College, Bidar</span></div>
+      <div class="fact"><span class="k">University</span><span class="v">Visvesvaraya Technological University</span></div>
+      <div class="fact"><span class="k">Program</span><span class="v">B.E. CSE — IoT &amp; Cybersecurity incl. Blockchain</span></div>
+      <div class="fact"><span class="k">CGPA</span><span class="v">8.4</span></div>
+      <div class="fact"><span class="k">Graduation</span><span class="v">2027</span></div>
+      <div class="fact"><span class="k">Location</span><span class="v">Bidar, Karnataka, India</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALIZATION -->
+<section id="specialization" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// specialization</div>
+      <h2>Where I focus.</h2>
+    </div>
+  </div>
+  <div class="grid-4 reveal" id="spec-grid"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// technical skills</div>
+      <h2>Tools and technologies I work with.</h2>
+      <p>Grouped by domain. Tags marked hands-on are directly demonstrated through my projects and internship work.</p>
+    </div>
+    <div class="reveal" id="skills-container"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// featured projects</div>
+      <h2>Things I've built.</h2>
+      <p>Select a project to see the full breakdown — problem, approach, stack, and my contribution.</p>
+    </div>
+    <div id="projects-container"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// experience</div>
+      <h2>Internship experience.</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">APR 2026 — MAY 2026</div>
+        <h3>Cyber Security Intern</h3>
+        <div class="tl-org">Thiranex</div>
+        <ul>
+          <li>Developed a password strength analyzer evaluating length, complexity, uniqueness, and overall security strength.</li>
+          <li>Built a vulnerability scanner to identify open ports, weak configurations, and outdated software, generating vulnerability reports.</li>
+          <li>Developed a phishing email detection model using Scikit-learn to classify phishing vs. legitimate emails from textual and URL-based features.</li>
+          <li>Implemented a secure login system with bcrypt password hashing, input validation, SQL injection protection, and session management.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// education</div>
+      <h2>Education.</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-date">2023 — 2027</div>
+        <h3>B.E. Computer Science and Engineering</h3>
+        <div class="tl-org">IoT and Cybersecurity Including Blockchain Technology</div>
+        <ul>
+          <li>Guru Nanak Dev Engineering College, Bidar — Visvesvaraya Technological University</li>
+          <li>CGPA: 8.4</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// certifications</div>
+      <h2>Certifications.</h2>
+    </div>
+    <div class="grid-3-custom reveal" id="cert-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;"></div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// research &amp; publications</div>
+      <h2>Research &amp; publications.</h2>
+    </div>
+    <div class="reveal" id="pub-container"></div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// toolkit</div>
+      <h2>Security toolkit.</h2>
+      <p>Tools I use for security assessment, reconnaissance, testing, and development.</p>
+    </div>
+    <div class="toolkit-row reveal" id="toolkit-row"></div>
+  </div>
+</section>
+
+<!-- WHAT I BUILD -->
+<section id="workflow-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// approach</div>
+      <h2>What I build.</h2>
+    </div>
+  </div>
+  <div class="workflow reveal" id="workflow"></div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey-section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// journey</div>
+      <h2>My cybersecurity journey.</h2>
+    </div>
+    <div class="journey reveal" id="journey"></div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="wrap">
+    <div class="resume-box reveal">
+      <h2>Want to know more about my experience?</h2>
+      <p>The full breakdown of my education, internship, projects, and certifications is in my resume.</p>
+      <div class="btn-row" style="justify-content:center;">
+        <a href="resume.pdf" download class="btn btn-primary">Download Resume</a>
+        <a href="resume.pdf" target="_blank" class="btn btn-outline">View Resume</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">// contact</div>
+      <h2>Let's build something secure.</h2>
+      <p>Interested in cybersecurity, security engineering, vulnerability management, or building secure digital solutions? Let's connect.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="row"><span class="k">EMAIL</span><a href="mailto:rajeshwaridani97@gmail.com">rajeshwaridani97@gmail.com</a></div>
+        <div class="row"><span class="k">PHONE</span><a href="tel:+919008263393">+91 90082 63393</a></div>
+        <div class="row"><span class="k">LOCATION</span><span>Bidar, Karnataka, India</span></div>
+        <div class="row"><span class="k">LINKEDIN</span><a href="#" target="_blank">linkedin.com/in/your-profile ↗</a></div>
+        <div class="row"><span class="k">GITHUB</span><a href="#" target="_blank">github.com/your-username ↗</a></div>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <div class="form-row">
+          <div style="flex:1;"><label for="c-name">Name</label><input id="c-name" name="name" type="text" required></div>
+          <div style="flex:1;"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required></div>
+        </div>
+        <div><label for="c-subject">Subject</label><input id="c-subject" name="subject" type="text" required></div>
+        <div><label for="c-message">Message</label><textarea id="c-message" name="message" required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Message</button>
+        <p style="font-size:12px; color:var(--text-faint);">This opens your email client via mailto — to send silently instead, connect a service like Formspree or EmailJS.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:6px;">RajRajeshwari Dani</div>
+        <div style="color:var(--text-mute); font-size:13px;">Cybersecurity Enthusiast · VAPT · Security Analysis</div>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#research">Research</a>
+        <a href="#contact">Contact</a><a href="#" target="_blank">GitHub</a><a href="#" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 RajRajeshwari Dani. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal" style="position:relative;">
+    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const specializations = [
+  {t:"Vulnerability Assessment", d:"Identifying and prioritizing security weaknesses across systems and networks."},
+  {t:"Penetration Testing", d:"Simulating real-world attacks to validate exposures in a controlled, authorized way."},
+  {t:"Network Security", d:"Securing infrastructure against unauthorized access and traffic-based threats."},
+  {t:"Web Application Security", d:"Testing web apps against OWASP Top 10 and common exploitation vectors."},
+  {t:"Vulnerability Management", d:"End-to-end tracking from discovery through remediation and SLA monitoring."},
+  {t:"Security Analysis", d:"Assessing risk and impact to guide practical remediation decisions."},
+  {t:"Ethical Hacking", d:"Authorized offensive testing to uncover exploitable weaknesses before attackers do."},
+  {t:"Blockchain Security", d:"Applying cryptographic and consent-based controls to decentralized systems."},
+];
+
+const skillGroups = [
+  {name:"Security", items:["VAPT","Ethical Hacking","Network Security","Web Application Security","OWASP Top 10","Vulnerability Management","CVE Mapping","CVSS Risk Assessment","Security Assessment"], hands:["VAPT","Vulnerability Management","CVE Mapping"]},
+  {name:"Security Tools", items:["Nmap","Wireshark","Burp Suite","Metasploit","Nessus","Kali Linux"], hands:["Nmap","Wireshark","Kali Linux"]},
+  {name:"Programming", items:["Python","Java","JavaScript","C","C++"], hands:["Python"]},
+  {name:"Web Development", items:["HTML","CSS","React.js","Node.js"], hands:["React.js"]},
+  {name:"Database", items:["MySQL","MongoDB"], hands:[]},
+  {name:"Networking", items:["TCP/IP","DNS","DHCP","HTTP/HTTPS","Packet Analysis","Firewalls"], hands:["Packet Analysis"]},
+  {name:"Development", items:["Git","GitHub","VS Code"], hands:["Git","GitHub","VS Code"]},
+];
+
+const projects = [
+  {
+    featured:true, tag:"FEATURED",
+    title:"VulnTrack — Enterprise Vulnerability Management Platform",
+    desc:"A full-stack vulnerability management platform for asset discovery, service enumeration, vulnerability detection, CVE mapping, risk assessment, prioritization, and remediation tracking.",
+    tech:["Python","FastAPI","PostgreSQL","Nmap","NVD/CVE Data","React"],
+    features:["Asset discovery","Service enumeration","Vulnerability detection","CVE mapping","CVSS-based risk assessment","Vulnerability prioritization","Remediation tracking","SLA monitoring","Scan history","RBAC authentication","Automated HTML/PDF security reports","React dashboard"],
+    overview:"An enterprise-style platform that takes vulnerability management end-to-end — from discovering assets on a network through to tracking remediation against SLAs.",
+    problem:"Security teams often manage vulnerabilities across disconnected spreadsheets and scan tools, making prioritization and remediation tracking slow and error-prone.",
+    solution:"A unified platform that automates discovery and CVE mapping, scores risk with CVSS, and gives teams a dashboard to track remediation against SLAs.",
+    contribution:"Designed and built the full stack — backend API, scan orchestration, CVE/CVSS mapping logic, RBAC, and the React dashboard.",
+    github:"#", demo:null
+  },
+  {
+    title:"DPDP-Compliant Blockchain-Based Personal Data Protection & Consent Management System",
+    desc:"A secure consent management system for granting, withdrawing, and verifying user data permissions, built with blockchain-backed tamper-evident logging.",
+    tech:["React.js","Flask","MongoDB","Blockchain","Ethereum/Ganache","AES","Chameleon Hashing"],
+    features:["Consent management","Grant/revoke permissions","Consent verification","AES encryption","Chameleon hashing","Smart contracts","Tamper-evident audit logging","Blockchain-based verification"],
+    overview:"A consent management system aligned with DPDP principles, using blockchain to make the audit trail of consent changes tamper-evident.",
+    problem:"Verifying that user consent was genuinely given, withdrawn, or altered — without a party being able to quietly rewrite the record — is hard with conventional databases alone.",
+    solution:"Combined a Flask/MongoDB backend with an Ethereum/Ganache smart contract layer, AES encryption, and chameleon hashing for controlled, auditable updates.",
+    contribution:"Built the consent workflows, integrated the smart contract layer, and implemented the encryption and hashing scheme.",
+    github:"#", demo:null
+  },
+  {
+    title:"ReconShield — Network Port Scanner",
+    desc:"A Python-based TCP network reconnaissance tool developed for authorized security testing.",
+    tech:["Python","Socket Programming"],
+    features:["TCP port scanning","Open-port detection","Active service identification","Network reconnaissance","Security testing"],
+    overview:"A lightweight, from-scratch TCP scanner built to understand reconnaissance mechanics at the socket level.",
+    problem:"Understanding how port scanners work under the hood required building one rather than only using existing tools.",
+    solution:"Implemented TCP connect scanning with Python sockets to detect open ports and identify active services.",
+    contribution:"Designed and coded the scanner end-to-end.",
+    github:"#", demo:null
+  },
+  {
+    title:"AdaptSec — Cybersecurity Learning Application",
+    desc:"An interactive cybersecurity learning platform designed to improve security awareness through quizzes, mini-games, and awareness modules.",
+    tech:["HTML","CSS","JavaScript"],
+    features:["Cybersecurity quizzes","Mini-games","Password security analysis","Phishing awareness","Security challenges"],
+    overview:"A gamified learning app aimed at improving everyday security awareness — password hygiene, phishing recognition, and general security habits.",
+    problem:"Security awareness content is often dry text, which limits retention and engagement.",
+    solution:"Built interactive quizzes and mini-games covering password strength and phishing recognition to make the material stick.",
+    contribution:"Built the frontend application and the learning modules. Research and publication associated with this project (see Research & Publications).",
+    github:"#", demo:null
+  },
+];
+
+const certifications = [
+  {name:"Certified Ethical Hacker (CEH v13)", issuer:"EC-Council"},
+  {name:"Introduction to Cybersecurity", issuer:"Cisco Networking Academy"},
+  {name:"Introduction to Cybersecurity", issuer:"Infosys"},
+  {name:"AWS Solutions Architect — Fundamentals of Architecting", issuer:"AWS"},
+  {name:"Microsoft Certified: Cybersecurity Architect Expert", issuer:"Microsoft"},
+];
+
+const publications = [
+  {title:"AdaptSec: A Gamified Cybersecurity Learning Application", venue:"ICETCAI 2026 — International Conference Paper Presentation", year:"2026"},
+  {title:"A Decentralized Security Strategy to Counter ARP Cache Poisoning Attacks", venue:"HBRP Publication", year:"2025"},
+];
+
+const toolkit = ["Kali Linux","Nmap","Wireshark","Burp Suite","Metasploit","Nessus","Git","GitHub","VS Code"];
+
+const workflow = [
+  {n:"01", t:"Recon", d:"Discover assets and services."},
+  {n:"02", t:"Assess", d:"Identify vulnerabilities and security weaknesses."},
+  {n:"03", t:"Analyze", d:"Map vulnerabilities to CVEs and assess risk."},
+  {n:"04", t:"Protect", d:"Implement secure authentication, encryption, and controls."},
+  {n:"05", t:"Report", d:"Generate clear security reports and remediation insights."},
+];
+
+const journey = [
+  {y:"2023", t:"Started B.E. CSE"},
+  {y:"", t:"Cybersecurity learning"},
+  {y:"", t:"Ethical Hacking / CEH"},
+  {y:"", t:"Security projects"},
+  {y:"2026", t:"Cybersecurity internship"},
+  {y:"", t:"Research & publications"},
+  {y:"", t:"Advanced vulnerability management project"},
+  {y:"2027", t:"Graduation"},
+];
+
+/* ============ RENDER ============ */
+const specGrid = document.getElementById('spec-grid');
+specializations.forEach(s=>{
+  specGrid.innerHTML += `<div class="spec-card"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg><h3>${s.t}</h3><p>${s.d}</p></div>`;
+});
+
+const skillsContainer = document.getElementById('skills-container');
+skillGroups.forEach(g=>{
+  const tags = g.items.map(i=>`<span class="tag ${g.hands.includes(i)?'hands-on':''}">${i}</span>`).join('');
+  skillsContainer.innerHTML += `<div class="skill-group"><h4>${g.name}</h4><div class="tag-row">${tags}</div></div>`;
+});
+
+const projectsContainer = document.getElementById('projects-container');
+projects.forEach((p,i)=>{
+  const tech = p.tech.map(t=>`<span class="tech-pill">${t}</span>`).join('');
+  projectsContainer.innerHTML += `
+    <div class="project-card ${p.featured?'featured':''}" data-index="${i}">
+      <div class="project-top">
+        <h3>${p.title}</h3>
+        ${p.tag?`<span class="project-tag">${p.tag}</span>`:''}
+      </div>
+      <p class="desc">${p.desc}</p>
+      <div class="tech-row">${tech}</div>
+      <div class="proj-links">
+        <a href="${p.github}" target="_blank" onclick="event.stopPropagation()">GitHub</a>
+        ${p.demo?`<a href="${p.demo}" target="_blank" onclick="event.stopPropagation()">Live Demo</a>`:''}
+        <a onclick="event.stopPropagation(); openProject(${i})">View Details</a>
+      </div>
+    </div>`;
+});
+
+function openProject(i){
+  const p = projects[i];
+  const feat = p.features.map(f=>`<li>${f}</li>`).join('');
+  document.getElementById('modal-content').innerHTML = `
+    <h3>${p.title}</h3>
+    <div class="modal-section"><h5>Overview</h5><p>${p.overview}</p></div>
+    <div class="modal-section"><h5>Problem</h5><p>${p.problem}</p></div>
+    <div class="modal-section"><h5>Solution</h5><p>${p.solution}</p></div>
+    <div class="modal-section"><h5>Key Features</h5><ul>${feat}</ul></div>
+    <div class="modal-section"><h5>Technology Stack</h5><div class="tech-row">${p.tech.map(t=>`<span class="tech-pill">${t}</span>`).join('')}</div></div>
+    <div class="modal-section"><h5>My Contribution</h5><p>${p.contribution}</p></div>
+    <div class="modal-section" style="display:flex; gap:16px;">
+      <a href="${p.github}" target="_blank" class="btn btn-outline">GitHub</a>
+      ${p.demo?`<a href="${p.demo}" target="_blank" class="btn btn-outline">Live Demo</a>`:''}
+    </div>`;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+document.querySelectorAll('.project-card').forEach(c=>c.addEventListener('click',()=>openProject(+c.dataset.index)));
+document.getElementById('modal-close').addEventListener('click',()=>document.getElementById('modal-overlay').classList.remove('open'));
+document.getElementById('modal-overlay').addEventListener('click',e=>{ if(e.target.id==='modal-overlay') e.currentTarget.classList.remove('open'); });
+
+const certGrid = document.getElementById('cert-grid');
+certifications.forEach(c=>{
+  certGrid.innerHTML += `<div class="cert-card"><h4>${c.name}</h4><span>${c.issuer}</span></div>`;
+});
+
+const pubContainer = document.getElementById('pub-container');
+publications.forEach(p=>{
+  pubContainer.innerHTML += `<div class="pub-card"><h4>${p.title}</h4><div class="pub-meta">${p.venue} · ${p.year}</div></div>`;
+});
+
+const toolkitRow = document.getElementById('toolkit-row');
+toolkit.forEach(t=>{ toolkitRow.innerHTML += `<div class="tool-chip"><span class="dot"></span>${t}</div>`; });
+
+const workflowEl = document.getElementById('workflow');
+workflow.forEach(w=>{ workflowEl.innerHTML += `<div class="wf-step"><div class="num">${w.n}</div><h4>${w.t}</h4><p>${w.d}</p></div>`; });
+
+const journeyEl = document.getElementById('journey');
+journey.forEach(j=>{ journeyEl.innerHTML += `<div class="j-node"><div class="bar"></div><div class="yr">${j.y||'&nbsp;'}</div><h4>${j.t}</h4></div>`; });
+
+/* ============ NAV ============ */
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', ()=>{ header.classList.toggle('scrolled', window.scrollY > 20); });
+const mobileToggle = document.getElementById('mobile-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+mobileToggle.addEventListener('click', ()=> mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>mobileMenu.classList.remove('open')));
+
+/* ============ REVEAL ON SCROLL ============ */
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealEls = document.querySelectorAll('.reveal');
+if(reduced){ revealEls.forEach(el=>el.classList.add('in')); }
+else{
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+}
+
+/* ============ TERMINAL TYPING ============ */
+const termLines = [
+  {p:"$", t:"system.init()"},
+  {p:"$", t:"scanning assets..."},
+  {p:"$", t:"analyzing vulnerabilities..."},
+  {p:"$", t:"mapping CVEs..."},
+  {p:"$", t:"assessing risk..."},
+  {p:"✓", t:"security status: ACTIVE", ok:true},
+];
+const termBody = document.getElementById('term-body');
+function runTerminal(){
+  termBody.innerHTML = '';
+  let delay = 300;
+  termLines.forEach((l,i)=>{
+    const div = document.createElement('div');
+    div.className = 'line';
+    div.innerHTML = `<span class="prompt">${l.p}</span> <span class="${l.ok?'ok':''}">${l.t}</span>${i===termLines.length-1?' <span class=\"cursor\"></span>':''}`;
+    termBody.appendChild(div);
+    setTimeout(()=>div.classList.add('show'), delay);
+    delay += reduced ? 0 : 550;
+  });
+}
+runTerminal();
+if(!reduced) setInterval(runTerminal, termLines.length*550 + 3500);
+
+/* ============ BACKGROUND GRID ============ */
+const canvas = document.getElementById('bg-grid');
+const ctx = canvas.getContext('2d');
+let w,h;
+function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+let offset = 0;
+function drawGrid(){
+  ctx.clearRect(0,0,w,h);
+  const gap = 46;
+  ctx.strokeStyle = 'rgba(95,224,196,0.05)';
+  ctx.lineWidth = 1;
+  for(let x = -gap + (offset%gap); x < w; x += gap){
+    ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke();
+  }
+  for(let y = 0; y < h; y += gap){
+    ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
+  }
+  if(!reduced){ offset += 0.06; requestAnimationFrame(drawGrid); }
+}
+drawGrid();
+
+/* ============ CONTACT FORM (mailto fallback) ============ */
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = this.name.value, email = this.email.value, subject = this.subject.value, message = this.message.value;
+  const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+  window.location.href = `mailto:rajeshwaridani97@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+});
+</script>
+</body>
+</html>
